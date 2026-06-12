@@ -5,8 +5,7 @@ export const siteContent = {
   },
   hero: {
     title: "Hercules & Ively",
-    subtitle:
-      "Uma série romântica original. Em cartaz desde 12/03/2017.",
+    subtitle: "Uma série romântica original. Em cartaz desde 12/03/2017.",
     primaryCta: "Assistir agora",
     secondaryCta: "Mais detalhes"
   },

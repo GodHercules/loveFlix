@@ -66,7 +66,7 @@ function SectionTitle({
   subtitle
 }: {
   title: string;
-  subtitle?: string;
+  subtitle: string;
 }) {
   return (
     <div className="mb-3 flex items-end justify-between gap-4">
@@ -167,16 +167,19 @@ function ContinueCard({
 function EpisodeCard({
   title,
   description,
-  number
+  number,
+  image
 }: {
   title: string;
   description: string;
   number: string;
+  image: string;
 }) {
   return (
-    <div className="w-[11rem] min-w-[11rem] overflow-hidden rounded-[12px] border border-white/8 bg-[#141414] shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
-      <div className="relative aspect-[2/3] w-full bg-[#141414]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(229,9,20,0.18),transparent_35%),linear-gradient(180deg,rgba(20,20,20,0.92),rgba(8,8,8,1))]" />
+    <div className="w-[11.5rem] min-w-[11.5rem] overflow-hidden rounded-[12px] border border-white/8 bg-[#141414] shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
+      <div className="relative aspect-[2/3] w-full">
+        <Image src={image} alt={title} fill className="object-cover" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(229,9,20,0.15),transparent_35%),linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.88))]" />
         <div className="absolute left-3 top-3 rounded-full bg-[#e50914] px-2 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-white">
           EP {number}
         </div>
@@ -192,23 +195,29 @@ function EpisodeCard({
 function RankCard({
   rank,
   title,
-  description
+  description,
+  image
 }: {
   rank: number;
   title: string;
   description: string;
+  image: string;
 }) {
   return (
-    <div className="relative w-[16.5rem] min-w-[16.5rem] snap-start overflow-hidden rounded-[10px] border border-white/6 bg-[#141414] shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
-      <div className="absolute -left-4 -top-9 text-[8rem] font-black leading-none tracking-[-0.1em] text-white/6">
-        {rank}
-      </div>
-      <div className="relative flex h-full flex-col justify-end p-3.5">
-        <div className="mb-2 inline-flex w-fit rounded-full bg-[#e50914] px-2 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-white">
+    <div className="relative w-[17rem] min-w-[17rem] snap-start overflow-hidden rounded-[10px] border border-white/6 bg-[#141414] shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+      <div className="relative aspect-[16/10] w-full">
+        <Image src={image} alt={title} fill className="object-cover" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(229,9,20,0.16),transparent_28%),linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.9))]" />
+        <div className="absolute -left-3 -top-8 text-[7rem] font-black leading-none tracking-[-0.1em] text-white/7">
+          {rank}
+        </div>
+        <div className="absolute left-3 top-3 inline-flex w-fit rounded-full bg-[#e50914] px-2 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-white">
           Top 10
         </div>
-        <h3 className="text-[0.92rem] font-semibold text-white">{title}</h3>
-        <p className="mt-1 text-[11px] leading-5 text-white/62">{description}</p>
+        <div className="absolute inset-x-0 bottom-0 p-3.5">
+          <h3 className="text-[0.92rem] font-semibold text-white">{title}</h3>
+          <p className="mt-1 text-[11px] leading-5 text-white/72">{description}</p>
+        </div>
       </div>
     </div>
   );
@@ -259,7 +268,7 @@ function MemoryModal({
                   </span>
                 ) : null}
                 <span className="text-[11px] uppercase tracking-[0.24em] text-white/45">
-                  {item.date ?? "MemÃ³ria especial"}
+                  {item.date ?? "Mem?ria especial"}
                 </span>
               </div>
               <div className="space-y-2">
@@ -414,13 +423,13 @@ export function RomanticApp() {
   const continueWatching = [
     {
       title: "Noites que brilham",
-      subtitle: "68% concluÃ­do",
+      subtitle: "68% concluído",
       image: "/assets/photo-1.jpg",
       progress: 68
     },
     {
       title: "Fantasia e sorriso",
-      subtitle: "42% concluÃ­do",
+      subtitle: "42% concluído",
       image: "/assets/photo-2.jpg",
       progress: 42
     },
@@ -437,22 +446,23 @@ export function RomanticApp() {
       progress: 74
     },
     {
-      title: "ColeÃ§Ã£o final",
+      title: "Coleção final",
       subtitle: "Fechamento perfeito",
       image: "/assets/photo-5.jpg",
       progress: 91
     }
   ];
   const galleryPhotos = [
-    { src: "/assets/couple-selfie.jpg", title: "Primeiro clique" },
-    { src: "/assets/birthday-love.jpg", title: "Dia do bolo" },
+    { src: "/assets/photo-16.jpg", title: "Passeio no mural" },
+    { src: "/assets/photo-17.jpg", title: "Noite Dragon" },
+    { src: "/assets/photo-18.jpg", title: "Tarde de sol" },
     { src: "/assets/photo-1.jpg", title: "Noite brilhante" },
     { src: "/assets/photo-2.jpg", title: "Fantasia e sorriso" },
     { src: "/assets/photo-3.jpg", title: "Nosso retrato favorito" },
     { src: "/assets/photo-4.jpg", title: "Dia de sol" },
-    { src: "/assets/photo-5.jpg", title: "ColeÃ§Ã£o final" },
+    { src: "/assets/photo-5.jpg", title: "Coleção final" },
     { src: "/assets/profile-ively.jpg", title: "Perfil da Ively" },
-    { src: "/assets/sunset-love.jpg", title: "PÃ´r do sol de nÃ³s dois" }
+    { src: "/assets/sunset-love.jpg", title: "Pôr do sol de nós dois" }
   ];
 
   useEffect(() => {
@@ -515,7 +525,7 @@ export function RomanticApp() {
                   whileTap={{ scale: 0.98 }}
                   className="inline-flex items-center gap-2 rounded-full bg-[#e50914] px-6 py-3 text-sm font-semibold text-white shadow-[0_18px_50px_rgba(229,9,20,0.22)] transition hover:bg-[#f40612]"
                 >
-                  Entrar na histÃ³ria
+                  Entrar na história
                   <ChevronRight className="h-4 w-4" />
                 </motion.button>
               </motion.div>
@@ -593,12 +603,12 @@ export function RomanticApp() {
 
           <header className="sticky top-0 z-30 border-b border-white/6 bg-black/80 backdrop-blur-md">
             <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-              <button
-                type="button"
-                onClick={restart}
-                className="flex items-center gap-3"
-                aria-label="Reiniciar histÃ³ria"
-              >
+                <button
+                  type="button"
+                  onClick={restart}
+                  className="flex items-center gap-3"
+                  aria-label="Reiniciar história"
+                >
                 <LoveMark size="sm" />
                 <div className="hidden leading-tight md:block">
                   <p className="text-xs text-white/45">
@@ -609,13 +619,13 @@ export function RomanticApp() {
 
               <nav className="hidden items-center gap-6 text-sm text-white/62 lg:flex">
                 <a className="transition hover:text-white" href="#home-hero">
-                  InÃ­cio
+                  Início
                 </a>
                 <a className="transition hover:text-white" href="#continue">
                   Continuar assistindo
                 </a>
                 <a className="transition hover:text-white" href="#seasons">
-                  SÃ©ries
+                  Séries
                 </a>
                 <a className="transition hover:text-white" href="#gallery">
                   Filmes
@@ -636,7 +646,7 @@ export function RomanticApp() {
                 <button
                   type="button"
                   className="grid h-9 w-9 place-items-center rounded-full bg-white/5 text-white/70 transition hover:bg-white/10"
-                  aria-label="NotificaÃ§Ãµes"
+                  aria-label="Notificações"
                 >
                   <Bell className="h-4 w-4" />
                 </button>
@@ -677,7 +687,7 @@ export function RomanticApp() {
             <div className="absolute inset-0">
               <Image
                 src="/assets/sunset-love.jpg"
-                alt="HistÃ³ria principal"
+                alt="História principal"
                 fill
                 priority
                 className="object-cover object-center"
@@ -735,7 +745,7 @@ export function RomanticApp() {
                     Temporadas: 4
                   </span>
                   <span className="rounded-[4px] border border-white/10 px-2 py-1 text-[11px] uppercase tracking-[0.18em]">
-                    MozÃ£o
+                    Mozão
                   </span>
                   <span className="rounded-[4px] border border-white/10 px-2 py-1 text-[11px] uppercase tracking-[0.18em]">
                     Mozi
@@ -765,7 +775,7 @@ export function RomanticApp() {
             <section id="continue">
               <SectionTitle
                 title="Continuar assistindo"
-                subtitle="Aquela faixa que parece exatamente o que a Netflix mostra quando jÃ¡ conhece a sua casa."
+                subtitle="Aquela faixa que parece exatamente o que a Netflix mostra quando já conhece a sua casa."
               />
               <div className="-mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:px-0">
                 {continueWatching.map((item) => (
@@ -782,8 +792,8 @@ export function RomanticApp() {
 
             <section id="moments">
               <SectionTitle
-                title="Em alta no meu coraÃ§Ã£o"
-                subtitle="Uma fila de lembranÃ§as com a cara de catÃ¡logo de streaming."
+                title="Em alta no meu coração"
+                subtitle="Uma fila de lembranças com a cara de catálogo de streaming."
               />
               <div className="-mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:px-0">
                 {memories.map((memory) => (
@@ -801,7 +811,7 @@ export function RomanticApp() {
             <section>
               <SectionTitle
                 title="Temporadas do nosso amor"
-                subtitle="Card por card, como um carrossel de sÃ©ries da Netflix."
+                subtitle="Card por card, como um carrossel de séries da Netflix."
               />
               <div className="space-y-8">
                 {seasons.map((season, seasonIndex) => (
@@ -821,11 +831,12 @@ export function RomanticApp() {
                     </div>
               <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:px-0">
                 {season.episodes.map((episode, episodeIndex) => (
-                      <EpisodeCard
-                        key={episode.title}
-                        number={`${episodeIndex + 1}`}
-                        title={episode.title}
-                          description={episode.description}
+                    <EpisodeCard
+                      key={episode.title}
+                      number={`${episodeIndex + 1}`}
+                      title={episode.title}
+                      description={episode.description}
+                      image={episode.image}
                         />
                       ))}
                     </div>
@@ -837,7 +848,7 @@ export function RomanticApp() {
             <section id="gallery">
               <SectionTitle
                 title="Acervo completo"
-                subtitle="As 9 fotos que vocÃª enviou jÃ¡ estÃ£o no site, uma por uma, sem exceÃ§Ã£o."
+                subtitle="As 10 fotos que você enviou já estão no site, uma por uma, sem exceção."
               />
               <div className="-mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:px-0">
                 {galleryPhotos.map((item) => (
@@ -854,12 +865,12 @@ export function RomanticApp() {
             <section>
               <SectionTitle
                 title="O tempo que a gente coleciona"
-                subtitle="Contador centralizado em conteÃºdo editÃ¡vel, com leitura forte no mobile."
+                subtitle="Contador centralizado em conteúdo editável, com leitura forte no mobile."
               />
               <div className="grid gap-3 md:grid-cols-3">
                 {[
                   { label: "Dias juntos", value: stats.totalDays.toLocaleString("pt-BR") },
-                  { label: "Meses completos", value: formatCount(stats.months, "mÃªs", "meses") },
+                  { label: "Meses completos", value: formatCount(stats.months, "mês", "meses") },
                   { label: "Anos", value: formatCount(stats.years, "ano", "anos") }
                 ].map((item) => (
                   <div
@@ -880,14 +891,14 @@ export function RomanticApp() {
             <section id="letter">
               <SectionTitle
                 title={siteContent.romanticLetter.title}
-                subtitle="Uma carta escura, elegante e confortÃ¡vel de ler no celular."
+                subtitle="Uma carta escura, elegante e confortável de ler no celular."
               />
               <div className="relative overflow-hidden rounded-[18px] border border-white/8 bg-[#141414] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.35)] md:p-8">
                 <div className="absolute inset-y-0 left-0 w-1 bg-[#e50914]" />
                 <div className="max-w-3xl">
                   <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-white/55">
                     <Sparkles className="h-3.5 w-3.5 text-[#e50914]" />
-                    Carta romÃ¢ntica
+                    Carta romântica
                   </p>
                   <p className="text-[1.05rem] leading-[1.9] text-white/86 md:text-[1.2rem]">
                     {siteContent.romanticLetter.body}
@@ -898,7 +909,7 @@ export function RomanticApp() {
 
             <section>
               <SectionTitle
-                title="Top 10 no meu coraÃ§Ã£o"
+                title="Top 10 no meu coração"
                 subtitle="Um ranking do casal com cara de linha de destaque da plataforma."
               />
               <div className="-mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:px-0">
@@ -910,6 +921,7 @@ export function RomanticApp() {
                       rank={Number(number) || index + 1}
                       title={item.title}
                       description={item.description}
+                      image={item.image}
                     />
                   );
                 })}
