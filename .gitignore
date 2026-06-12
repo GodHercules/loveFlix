@@ -1,0 +1,6 @@
+.next/
+node_modules/
+*.log
+dev.out.log
+dev.err.log
+.codex-remote-attachments/
