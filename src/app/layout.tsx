@@ -5,7 +5,7 @@ import { AppShell } from "@/components/app-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "loveFlix",
+  title: "LOVEFLIX",
   description:
     "Experiência romântica premium em estilo streaming, feita para homenagear a história de Hercules e Ively."
 };

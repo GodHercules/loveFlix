@@ -115,17 +115,29 @@ export function LoginScreen() {
               <div className="relative z-10 text-center">
                 <motion.div
                   className="mb-6 flex items-center justify-center"
-                  initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.94, filter: "blur(10px)" }}
-                  animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
+                  initial={
+                    reducedMotion
+                      ? false
+                      : { opacity: 0, y: 12, scale: 0.18, filter: "blur(18px)" }
+                  }
+                  animate={
+                    reducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+                  }
+                  transition={{ duration: 0.82, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <LoveMark size="lg" className="shadow-[0_24px_100px_rgba(229,9,20,0.44)]" />
+                  <LoveMark
+                    size="lg"
+                    showWordmark={false}
+                    className="shadow-[0_24px_100px_rgba(229,9,20,0.44)]"
+                  />
                 </motion.div>
                 <motion.p
                   className="mt-4 text-xs uppercase tracking-[0.42em] text-white/32"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: 1.05 }}
+                  transition={{ duration: 0.55, delay: 1.1 }}
                 >
                   {settings.siteName}
                 </motion.p>

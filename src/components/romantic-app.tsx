@@ -506,12 +506,16 @@ export function RomanticApp() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(229,9,20,0.18),transparent_28%),linear-gradient(180deg,#000_0%,#050505_100%)]" />
             <div className="relative z-10 flex min-h-screen items-center justify-center px-6 text-center">
               <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                animate={splashReady ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 5 }}
-                transition={{ duration: 0.55 }}
+                initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.18, filter: "blur(18px)" }}
+                animate={
+                  splashReady
+                    ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }
+                    : { opacity: 0.9, y: 5, scale: 0.96 }
+                }
+                transition={{ duration: 0.82, ease: [0.16, 1, 0.3, 1] }}
                 className="max-w-2xl space-y-6"
               >
-                <LoveMark size="md" className="mx-auto" />
+                <LoveMark size="lg" showWordmark={false} className="mx-auto" />
                 <h1 className="text-4xl font-bold tracking-[-0.05em] text-white md:text-6xl">
                   {siteContent.splash.title}
                 </h1>
